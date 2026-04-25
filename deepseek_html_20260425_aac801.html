@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>慢就业类型测评</title>
+    <style>
+        :root {
+            --blue: #2563eb;
+            --blue-dark: #1a3c6e;
+            --bg: #f0f4fb;
+            --white: #ffffff;
+            --text: #374151;
+            --text-light: #6b7d99;
+            --border: #e5e7eb;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: linear-gradient(160deg, #e8f0fe 0%, #f5f7fa 50%, #eef2ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 32px 24px 28px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            min-height: 560px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 页面切换动画 */
+        .page-enter {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== 首页 ========== */
+        .home-page {
+            text-align: center;
+        }
+        .home-page .icon-area {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+        .home-page h1 {
+            font-size: 26px;
+            color: var(--blue-dark);
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .home-page .subtitle {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .home-page .info-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: #4a5e7a;
+            line-height: 1.8;
+            text-align: center;
+        }
+        .home-page .info-card span {
+            font-weight: 600;
+            color: var(--blue-dark);
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+        }
+        .btn-primary:active {
+            background: #1d4ed8;
+            transform: scale(0.97);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--blue);
+            border: 2px solid var(--blue);
+            margin-top: 10px;
+        }
+        .btn-outline:active {
+            background: #eff6ff;
+        }
+
+        /* ========== 进度条 ========== */
+        .progress-wrapper {
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            border-radius: 3px;
+            transition: width 0.35s ease;
+        }
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+
+        /* ========== 题目页 ========== */
+        .question-page .question-number {
+            font-size: 13px;
+            color: var(--blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .question-page .question-title {
+            font-size: 18px;
+            color: var(--blue-dark);
+            font-weight: 600;
+            margin-bottom: 22px;
+            line-height: 1.6;
+            min-height: 58px;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            background: #f9fafb;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            position: relative;
+        }
+        .option-btn::after {
+            content: "›";
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+        .option-btn:active {
+            background: #e8f0fe;
+            border-color: var(--blue);
+        }
+
+        /* ========== 结果页 ========== */
+        .result-page {
+            text-align: center;
+        }
+        .result-tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: var(--blue);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .result-group-name {
+            font-size: 26px;
+            color: var(--blue-dark);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .result-typicality {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        .result-typicality span {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .result-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            text-align: left;
+            font-size: 13px;
+            color: #4a5e7a;
+            line-height: 1.9;
+        }
+        .result-section strong {
+            color: var(--blue-dark);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        .result-section ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+        .result-section li {
+            margin-bottom: 4px;
+        }
+        .dim-scores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            justify-content: center;
+        }
+        .dim-tag {
+            background: #f0f4fb;
+            color: #4a5e7a;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+        }
+        .dim-tag em {
+            font-style: normal;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .btn-group .btn {
+            flex: 1;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container page-enter" id="app">
+
+        <!-- ==================== 首页 ==================== -->
+        <div class="home-page" id="page-home">
+            <div class="icon-area">🎓</div>
+            <h1>慢就业类型测评</h1>
+            <p class="subtitle">3分钟了解你的慢就业类型</p>
+            <div class="info-card">
+                共 <span>12</span> 道核心量表题<br>
+                基于 <span>289份</span> 天津市属高校本科生一手调研数据<br>
+                采用 <span>K-means聚类 × SEM × fsQCA</span> 实证建模
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">开始测评</button>
+            <p class="footer-note" style="margin-top:20px;">慢步稳行团队 · 天津城建大学</p>
+        </div>
+
+        <!-- ==================== 题目页 ==================== -->
+        <div class="question-page hidden" id="page-question">
+            <div class="progress-wrapper">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progress-label">第1/12题</span>
+                    <span id="progress-pct">0%</span>
+                </div>
+            </div>
+            <p class="question-number" id="question-number"></p>
+            <p class="question-title" id="question-title"></p>
+            <div id="options-area"></div>
+        </div>
+
+        <!-- ==================== 结果页 ==================== -->
+        <div class="result-page hidden" id="page-result">
+            <span class="result-tag">📋 测评结果</span>
+            <p class="result-group-name" id="result-group"></p>
+            <p class="result-typicality">群体典型度 <span id="result-typicality">--</span></p>
+            <div class="dim-scores" id="dim-scores-area"></div>
+            <div class="result-section">
+                <strong>📊 群体画像</strong>
+                <span id="result-profile"></span>
+            </div>
+            <div class="result-section">
+                <strong>🎯 专属干预建议</strong>
+                <ul id="result-suggestion"></ul>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="shareResult()">📤 分享给朋友</button>
+                <button class="btn btn-outline" onclick="restart()">🔄 再测一次</button>
+            </div>
+            <p class="footer-note">
+                本测评基于289份天津市属高校本科生实证调研数据开发<br>
+                分类模型经K-means聚类、SEM、fsQCA多元验证<br>
+                慢步稳行团队 · 天津城建大学工商管理学院
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 题目数据 ====================
+        const questions = [
+            { id: 'ATT1-1', text: '我认为找工作时，薪资待遇是最重要的考量因素', dim: '功利性态度' },
+            { id: 'ATT1-2', text: '我倾向于选择社会地位高、有编制的体制内工作', dim: '功利性态度' },
+            { id: 'ATT2-1', text: '相比薪资，我更看重工作是否符合个人兴趣和价值观', dim: '非功利性态度' },
+            { id: 'ATT2-2', text: '我希望未来的工作能让我持续学习和成长', dim: '非功利性态度' },
+            { id: 'SN1-1', text: '家人希望我优先选择公务员、事业单位等稳定工作', dim: '家庭规范' },
+            { id: 'SN1-2', text: '在就业选择上，家人的期望对我有重要影响', dim: '家庭规范' },
+            { id: 'PBC1-1', text: '我对自己找到匹配工作的能力有信心', dim: '能力性控制' },
+            { id: 'PBC1-2', text: '面对就业竞争，我相信自己能脱颖而出', dim: '能力性控制' },
+            { id: 'CDP-1', text: '我对未来3-5年的职业发展有清晰的规划', dim: '生涯规划清晰度' },
+            { id: 'CDP-2', text: '我清楚自己适合从事什么类型的职业', dim: '生涯规划清晰度' },
+            { id: 'JEI-1', text: '如果暂时找不到理想工作，我宁愿等待也不将就', dim: '慢就业意向' },
+            { id: 'JEI-2', text: '毕业后先不急于就业，给自己一段缓冲期，我完全能接受', dim: '慢就业意向' }
+        ];
+
+        const optionLabels = [
+            '完全不符合',
+            '比较不符合',
+            '一般',
+            '比较符合',
+            '完全符合'
+        ];
+
+        // 维度中文名映射
+        const dimNames = {
+            '功利性态度': '功利性态度',
+            '非功利性态度': '非功利性态度',
+            '家庭规范': '家庭规范',
+            '能力性控制': '能力性控制',
+            '生涯规划清晰度': '生涯规划清晰度',
+            '慢就业意向': '慢就业意向'
+        };
+
+        // ==================== 状态变量 ====================
+        let currentQuestion = 0;
+        let scores = [];   // 每题原始分(1-5)，长度12
+
+        // ==================== 结果数据（引自正大杯报告） ====================
+        const results = {
+            '高态规划型': {
+                profile: '你属于典型的高态规划型慢就业者。职业规划清晰，自我效能感强，家庭支持力度大，慢就业是你为考公考研、实现职业层级跃升而主动选择的路径。需警惕：考公考研成功率不确定，建议尽早建立备选方案。',
+                suggestion: [
+                    '在备考同时关注"海河英才"计划等优质人才引进机会',
+                    '制定B计划，准备1-2个备选职业方向，降低单一目标风险',
+                    '主动利用学校就业指导中心资源，对接高质量岗位信息'
+                ]
+            },
+            '被动观望型': {
+                profile: '你是四类群体中占比最高的一类（28.7%）。职业规划模糊，就业态度偏消极，容易受周围同学考研考公氛围影响而被动暂缓就业。就业主动性较弱，对职业发展缺乏清晰思考，是生涯规划教育的重点对象。',
+                suggestion: [
+                    '主动寻求一对一职业测评与规划辅导，尽快明确职业方向',
+                    '积极参加天津本地企业开放日、实习实践活动，拓宽就业认知',
+                    '了解天津"组团式"招才引智活动，打破"考研考公是唯一出路"的认知'
+                ]
+            },
+            '低能弱态型': {
+                profile: '你的核心特征是就业自我效能感极低，对自身能力缺乏信心，存在较明显的就业焦虑。生涯规划模糊，核心动机是逃避就业压力与职场竞争。就业能力存在短板，是就业帮扶的核心重点对象。',
+                suggestion: [
+                    '主动联系学校心理中心，进行就业焦虑疏导与团体辅导',
+                    '参加简历打磨、面试技巧等就业技能专项培训，补齐能力短板',
+                    '申请求职创业补贴（天津对困难毕业生提供3000元一次性补贴）',
+                    '从短期实习或公益岗位入手，逐步重建就业信心'
+                ]
+            },
+            '低意向基础型': {
+                profile: '你尚处于就业认知的基础阶段，以低年级本科生为主。对学历提升等功利性目标有明确认知，但尚未转化为实际行动。既不主动规划慢就业，也不被动逃避就业，是就业认知启蒙与生涯规划早期引导的重点对象。',
+                suggestion: [
+                    '积极参加学校生涯规划必修课，尽早建立系统的职业认知',
+                    '参加企业参观、短期实践等职业体验活动，了解职场真实情况',
+                    '了解天津"海河青锐启航计划"等创业就业扶持政策',
+                    '在低年级阶段制定阶段性的职业探索计划，逐步明确方向'
+                ]
+            }
+        };
+
+        // ==================== 页面切换 ====================
+        function showPage(pageId) {
+            const allPages = ['page-home', 'page-question', 'page-result'];
+            allPages.forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('page-enter');
+            });
+            const target = document.getElementById(pageId);
+            target.classList.remove('hidden');
+            // 触发重排后加动画
+            void target.offsetWidth;
+            target.classList.add('page-enter');
+        }
+
+        // ==================== 开始测评 ====================
+        function startQuiz() {
+            currentQuestion = 0;
+            scores = [];
+            showPage('page-question');
+            renderQuestion();
+        }
+
+        // ==================== 渲染题目 ====================
+        function renderQuestion() {
+            const total = questions.length;
+            const pct = Math.round((currentQuestion / total) * 100);
+
+            document.getElementById('progress-fill').style.width = pct + '%';
+            document.getElementById('progress-label').textContent = `第${currentQuestion + 1}/${total}题`;
+            document.getElementById('progress-pct').textContent = pct + '%';
+
+            const q = questions[currentQuestion];
+            document.getElementById('question-number').textContent = `Q${currentQuestion + 1} · ${q.dim}`;
+            document.getElementById('question-title').textContent = q.text;
+
+            const optionsArea = document.getElementById('options-area');
+            optionsArea.innerHTML = '';
+
+            optionLabels.forEach((label, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = label;
+                btn.addEventListener('click', () => selectOption(i + 1));
+                optionsArea.appendChild(btn);
+            });
+        }
+
+        // ==================== 选择选项 ====================
+        function selectOption(score) {
+            scores.push(score);
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // ==================== 分类逻辑 ====================
+        function classify() {
+            // 按6维度分组计算均分（每个维度2题）
+            const dims = {
+                '功利性态度': [scores[0], scores[1]],
+                '非功利性态度': [scores[2], scores[3]],
+                '家庭规范': [scores[4], scores[5]],
+                '能力性控制': [scores[6], scores[7]],
+                '生涯规划清晰度': [scores[8], scores[9]],
+                '慢就业意向': [scores[10], scores[11]]
+            };
+
+            const dimAvgs = {};
+            for (const [key, vals] of Object.entries(dims)) {
+                dimAvgs[key] = (vals[0] + vals[1]) / 2;
+            }
+
+            // 总均分
+            const allValues = Object.values(dimAvgs);
+            const totalAvg = allValues.reduce((a, b) => a + b, 0) / allValues.length;
+
+            // 分类阈值（基于289份样本的聚类中心分布）
+            let group;
+            if (totalAvg >= 4.2) group = '高态规划型';
+            else if (totalAvg >= 3.5) group = '被动观望型';
+            else if (totalAvg >= 2.5) group = '低能弱态型';
+            else group = '低意向基础型';
+
+            // 典型度（粗略计算：距离中心越近越典型。此处以到区间阈值的距离作为近似）
+            const groupCenters = { '高态规划型': 4.6, '被动观望型': 3.85, '低能弱态型': 3.0, '低意向基础型': 1.75 };
+            const center = groupCenters[group];
+            const dist = Math.abs(totalAvg - center);
+            const typicality = Math.max(0, Math.round((1 - dist / 2.5) * 100));
+
+            return { group, dimAvgs, totalAvg, typicality };
+        }
+
+        // ==================== 展示结果 ====================
+        function showResult() {
+            const { group, dimAvgs, totalAvg, typicality } = classify();
+            const data = results[group];
+
+            // 群体名称 + 典型度
+            document.getElementById('result-group').textContent = group;
+            document.getElementById('result-typicality').textContent = typicality + '%';
+
+            // 6维度标签
+            const dimScoresArea = document.getElementById('dim-scores-area');
+            dimScoresArea.innerHTML = '';
+            for (const [key, val] of Object.entries(dimAvgs)) {
+                const tag = document.createElement('span');
+                tag.className = 'dim-tag';
+                tag.innerHTML = `${key} <em>${val.toFixed(1)}</em>`;
+                dimScoresArea.appendChild(tag);
+            }
+
+            // 画像
+            document.getElementById('result-profile').textContent = data.profile;
+
+            // 干预建议
+            const ul = document.getElementById('result-suggestion');
+            ul.innerHTML = '';
+            data.suggestion.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                ul.appendChild(li);
+            });
+
+            showPage('page-result');
+        }
+
+        // ==================== 分享 ====================
+        function shareResult() {
+            const group = document.getElementById('result-group').textContent;
+            const text = `我刚测了「慢就业类型测评」，结果是【${group}】。你也来测测你的慢就业类型？👉 ${window.location.href}`;
+            if (navigator.share) {
+                navigator.share({
+                    title: '慢就业类型测评',
+                    text: text,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('链接已复制！去粘贴给朋友吧');
+                }).catch(() => {
+                    prompt('复制下方链接分享给朋友：', text);
+                });
+            }
+        }
+
+        // ==================== 重测 ====================
+        function restart() {
+            currentQuestion = 0;
+            scores = [];
+            showPage('page-home');
+        }
+    </script>
+</body>
+</html>
